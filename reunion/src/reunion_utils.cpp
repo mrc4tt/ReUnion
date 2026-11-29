@@ -126,7 +126,10 @@ bool IsValidSteamTicket(const uint8 *pvSteam2Key, size_t ucbSteam2Key) {
 	}
 
 	const size_t TicketOff = *(size_t *)pvSteam2Key;
-	if (TicketOff < 0 || (TicketOff + 16) > ucbSteam2Key) {
+	// TicketOff comes from the client: TicketOff + 16 wrapped around for values near
+	// SIZE_MAX and passed the check, so the read below started before the buffer.
+	// ucbSteam2Key is at least 16 here.
+	if (TicketOff > ucbSteam2Key - 16) {
 		return false;
 	}
 

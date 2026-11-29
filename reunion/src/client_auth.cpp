@@ -331,10 +331,10 @@ int SV_CheckKeyInfo_hook(IRehldsHook_SV_CheckKeyInfo* chain, netadr_t *adr, char
 	*pAuthProtocol = PROTOCOL_STEAM; // we want to Steam_NotifyClientConnect be called for every client
 
 	strncpy(pszRaw, g_engfuncs.pfnInfoKeyValue(protinfo, "raw"), 32);
-	pszRaw[33] = '\0';
+	pszRaw[32] = '\0';
 
 	strncpy(cdkey, g_engfuncs.pfnInfoKeyValue(protinfo, "cdkey"), 32);
-	cdkey[33] = '\0';
+	cdkey[32] = '\0';
 
 	return TRUE;
 }
