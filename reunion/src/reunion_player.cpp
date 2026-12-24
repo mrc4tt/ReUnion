@@ -110,11 +110,19 @@ void CReunionPlayer::authenticated(int proto, client_id_kind idkind, client_auth
 void CReunionPlayer::generateSerializedId() {
 	memset(&m_SerializedId, 0, sizeof(m_SerializedId));
 	switch (m_IdKind) {
+	// Emulator clients keep AUTH_IDTYPE_LOCAL in network_userid, but the engine
+	// only matches bans of type STEAM/VALVE and parses banid/banned.cfg entries
+	// into those types, so the serialized id must carry the type of its prefix.
 	case CI_REAL_STEAM:
-	case CI_REAL_VALVE:
 	case CI_STEAM_BY_IP:
+		m_SerializedId = m_DisplaySteamId;
+		m_SerializedId.idtype = AUTH_IDTYPE_STEAM;
+		break;
+
+	case CI_REAL_VALVE:
 	case CI_VALVE_BY_IP:
 		m_SerializedId = m_DisplaySteamId;
+		m_SerializedId.idtype = AUTH_IDTYPE_VALVE;
 		break;
 
 	case CI_HLTV:

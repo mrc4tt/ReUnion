@@ -32,7 +32,7 @@ void LCPrintf(bool critical, const char *fmt, ...)
 		SERVER_PRINT(logstring);
 
 	if (bNeedWriteInLog)
-		ALERT(at_logged, logstring);
+		ALERT(at_logged, "%s", logstring); // logstring holds client-controlled text, never pass it as the format
 }
 
 bool Reunion_Utils_Init() {
